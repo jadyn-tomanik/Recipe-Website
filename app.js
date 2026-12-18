@@ -55,7 +55,7 @@ if (addForm) {
 
   if (existingRecipe) {
     const heading = document.querySelector(".app-header h1");
-    if (heading) heading.textContent = "Edit Recipe";
+    if (heading) heading.textContent = "Edit Recipe:";
     document.getElementById("title").value = existingRecipe.title;
     document.getElementById("prepTime").value = existingRecipe.prepTime;
     document.getElementById("ingredients").value = existingRecipe.ingredients.join("\n");

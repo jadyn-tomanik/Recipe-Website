@@ -183,7 +183,7 @@ main {
 }
 
 .recipe-title {
-  font-weight: 350;
+  font-weight: 570;
 }
 
 .recipe-meta {
@@ -222,12 +222,13 @@ main {
 
 .bottom-action .btn-primary {
   width: 100%;
-  max-width: 380px;
+  max-width: 350px;
   text-align: center;
   background-color: #82DAE9;
   color: #133656;
   text-decoration: none;
   padding: 14px 20px;
+  margin-bottom: 10px;
   border-radius: 12px;
 }
 
@@ -415,17 +416,18 @@ textarea {
   padding-right: 0;
 }
 
+/* Home header */
 .sticky-top .app-header h1 {
-  font-size: clamp(1.45rem, 6.2vw, 2rem);
+  font-size: clamp(1.75rem, 7.2vw, 2.25rem);
   line-height: 1.12;
   white-space: nowrap;
 }
 
-/* 2. Sub-pages (Add Recipe, Edit Recipe, Recipe Details): keep button + title on one row */
-.container.header-wrap .app-header {
-  padding: 12px 14px;
-  gap: 8px;
-  flex-wrap: nowrap;
+/* Sub-pages (Add Recipe, Edit Recipe, Recipe Details) */
+.container.header-wrap .app-header h1 {
+  font-size: clamp(1.5rem, 6.4vw, 2.05rem);
+  line-height: 1.15;
+  white-space: nowrap;
 }
 
 .container.header-wrap .app-header .btn {
