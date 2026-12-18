@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ea580c" />
+  <link rel="apple-touch-icon" href="logo.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Recipes" />
+
+  <title>Add Recipe</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a href="index.html" class="btn btn-secondary">← Back to Home</a>
+    <h1>Add Recipe:</h1>
+  </header>
+
+  <main class="container">
+    <form id="add-recipe-form" class="card form-stack">
+      <label>
+        Recipe Title:
+        <input type="text" id="title" placeholder="e.g., Nutella Crepes" required />
+      </label>
+
+      <label>
+        Prep Time:
+        <input type="text" id="prepTime" placeholder="e.g., 20 mins" required />
+      </label>
+
+      <label>
+        Ingredients: (one per line)
+        <textarea id="ingredients" rows="4" placeholder="1 cup flour
+2 eggs
+1/2 cup milk" required></textarea>
+      </label>
+
+      <label>
+        Instructions:
+        <textarea id="instructions" rows="5" placeholder="1. Mix ingridents
+2. preheat stove to level 5... etc." required></textarea>
+      </label>
+
+      <button type="submit" id="save-recipe-btn" class="btn btn-primary">Save Recipe</button>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

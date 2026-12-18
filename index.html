@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ea580c" />
+  <link rel="apple-touch-icon" href="logo.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Recipes" />
+
+  <title>Tomanik Recipes</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="sticky-top">
+  <header class="app-header">
+    <div class="header-brand">
+        <div>
+            <p class = "header-top"> My collection </p>
+            <h1>Tomanik <br> Recipe Book </h1>
+        </div>
+        <img src="logo.png" alt="Tomanik Recipes logo" class="header-logo">
+    </div>
+   
+  </header>
+    <h2 class="recipe-header">Saved Recipes:</h2>
+</div>
+  <main class="container">
+    <div id="recipe-list" class="recipe-grid"></div>
+  </main>
+  <nav class="bottom-action" aria-label="Primary action">
+    <a href="add-recipe.html" class="btn btn-primary">+ Add Recipe</a>
+  </nav>
+   
+
+  <script src="app.js"></script>
+</body>
+</html>

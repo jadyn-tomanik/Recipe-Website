@@ -1,0 +1,321 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Garamond, Baskerville, "Palatino Linotype", serif;
+  background-color: #051329;
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+.sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  background-color: #051329;
+  padding-top: 12px;
+}
+
+/* box */
+.app-header {
+  position: static;
+  top: 0px;
+  max-width: 440px;
+  margin: 16px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background-color: #133656;
+  border-radius: 16px;
+  gap: 12px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  justify-content:  space-between;
+  flex: 1;
+  gap: 16px;
+}
+
+.header-logo {
+  height: 115px;
+  padding-right: 10px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.header-top {
+  font-size: 0.75rem;
+  font-weight: 550;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #82DAE9;
+  margin-bottom: 4px;
+}
+
+/* words */
+.app-header h1 {
+  font-size: 2.3rem;
+  line-height: 1.2;
+  color: #ffffff;
+  font-weight: 510;
+}
+
+.recipe-header {
+  color: #ffffff;
+  display: flex;
+  font-size: 1.8rem;
+  font-weight: 500;
+  align-items: center;
+  text-decoration: underline 1.5px;
+  text-underline-offset: 3px;
+  margin-top: 28px;
+  margin-bottom: 0;
+  line-height: 1.2;
+}
+.container {
+  max-width: 470px;
+  margin: 12px auto;
+  padding: 0 16px;
+  color: #ffffff;
+
+}
+
+.recipe-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  background: #142C43;
+  border: 1px solid #2D4A61;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.recipe-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.recipe-title {
+  font-weight: 350;
+}
+
+.recipe-meta {
+  font-size: 0.875rem;
+  color: #899cb7;
+  margin-top: 1px;
+}
+
+
+/* Button-styled links and form buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px; /* Touch-friendly target size */
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.bottom-action {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background-color: #133656;
+  border-top: 1px solid #45878f;
+  display: flex;
+  justify-content: center;
+  z-index: 20;
+}
+
+.bottom-action .btn-primary {
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  background-color: #82DAE9;
+  color: #133656;
+  text-decoration: none;
+  padding: 14px 20px;
+  border-radius: 12px;
+}
+
+main,
+.container {
+  padding-bottom: 96px;
+}
+
+.btn-secondary {
+  background-color: #BBD1FF;
+  color: #0f172a;
+  font-size: 0.75rem;
+}
+#save-recipe-btn {
+  background-color: #82DAE9;
+  font-family: inherit;
+  font-size: 1.16rem;
+}
+
+/* Form layout */
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input, textarea {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+
+.detail-section {
+  margin-top: 18px;
+  font-weight: 150px;
+}
+
+.detail-section h3 {
+  margin-bottom: 2px;
+  font-size: 1.2rem;
+  font-weight: 120;
+  text-decoration: underline 1.5px;
+  text-underline-offset: 3px;
+
+  
+}
+
+.detail-section ul {
+  padding-left: 20px;
+}
+
+#edit-recipe-link {
+  background-color: #82DAE9;
+  font-size: 0.85rem;
+}
+
+.action-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.action-row .btn {
+  flex: 1;
+}
+
+.btn-danger {
+  background-color: #de915a;
+  color: #000000;
+  font-size: 0.85rem;
+  font-family: inherit;
+}
+
+#add-recipe-form label {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+#add-recipe-form input,
+#add-recipe-form textarea {
+  font-size: 1rem;
+  font-weight: 450;
+}
+
+
+
+.wake-lock-toggle {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 18px;
+  cursor: pointer;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  user-select: none;
+}
+
+.wake-lock-toggle span:last-child {
+  display: inline;
+  width: auto;
+}
+
+/* Hide the default square checkbox */
+.wake-lock-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Pill track */
+.toggle-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+/* Sliding knob */
+.toggle-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background-color: #cbd5e1;
+  border-radius: 50%;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+/* Checked (ON) state */
+.wake-lock-toggle input:checked + .toggle-switch {
+  background-color: #79d2de;
+  border-color: #79d2de;
+}
+
+.wake-lock-toggle input:checked + .toggle-switch::after {
+  transform: translateX(20px);
+  background-color: #051329;
+}
+
+/* Keyboard focus ring */
+.wake-lock-toggle input:focus-visible + .toggle-switch {
+  outline: 2px solid #79d2de;
+  outline-offset: 2px;
+}
