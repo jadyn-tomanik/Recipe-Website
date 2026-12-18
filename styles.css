@@ -11,23 +11,46 @@ body {
   line-height: 1.5;
 }
 
+
+.sticky-top,
+.container {
+  width: 100%;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+.sticky-top .app-header {
+  position: static;
+  width: 100%;
+  max-width: 100%;
+  margin: 12px 0 0;
+}
+
 .sticky-top {
   position: sticky;
   top: 0;
   z-index: 15;
   width: 100%;
-  max-width: 440px;
+  max-width: 470px;
   margin: 0 auto;
   background-color: #051329;
   padding-top: 12px;
+}
+
+.sticky-top .recipe-header {
+  width: 100%;
+  margin-top: 24px;
+  margin-bottom: 0;
 }
 
 /* box */
 .app-header {
   position: static;
   top: 0px;
-  max-width: 440px;
-  margin: 16px auto 0;
+  width: 100%;
+  margin: 12px auto 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -82,7 +105,6 @@ body {
   line-height: 1.2;
 }
 .container {
-  max-width: 470px;
   margin: 12px auto;
   padding: 0 16px;
   color: #ffffff;
