@@ -397,3 +397,46 @@ textarea {
   outline: 2px solid #79d2de;
   outline-offset: 2px;
 }
+
+
+/* 1. Home header: keep "Tomanik" on line 1 and "Recipe Book" on line 2 */
+.sticky-top .app-header {
+  padding: 14px 16px;
+  gap: 10px;
+}
+
+.sticky-top .header-brand {
+  gap: 10px;
+  min-width: 0;
+}
+
+.sticky-top .header-logo {
+  height: 88px;
+  padding-right: 0;
+}
+
+.sticky-top .app-header h1 {
+  font-size: clamp(1.45rem, 6.2vw, 2rem);
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+/* 2. Sub-pages (Add Recipe, Edit Recipe, Recipe Details): keep button + title on one row */
+.container.header-wrap .app-header {
+  padding: 12px 14px;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.container.header-wrap .app-header .btn {
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.container.header-wrap .app-header h1 {
+  font-size: clamp(1.25rem, 5.4vw, 1.85rem);
+  line-height: 1.15;
+  white-space: nowrap;
+}
