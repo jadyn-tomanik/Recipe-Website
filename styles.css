@@ -11,7 +11,27 @@ body {
   line-height: 1.5;
 }
 
+.container > .app-header {
+  width: 100%;
+  max-width: 100%;
+  margin: 16px 0 0;
+}
 
+.container.header-wrap {
+  margin-top: 12px;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.container.header-wrap .app-header {
+  margin: 0;
+}
+
+main.container {
+  margin-top: 14px;
+}
+
+/* Shared 440px outer column with 16px side insets (inner content = 408px) */
 .sticky-top,
 .container {
   width: 100%;
@@ -21,22 +41,22 @@ body {
   padding-left: 16px;
   padding-right: 16px;
 }
+
+/* Home sticky block */
+.sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background-color: #051329;
+  padding-top: 12px;
+  padding-bottom: 8px;
+}
+
 .sticky-top .app-header {
   position: static;
   width: 100%;
   max-width: 100%;
   margin: 12px 0 0;
-}
-
-.sticky-top {
-  position: sticky;
-  top: 0;
-  z-index: 15;
-  width: 100%;
-  max-width: 470px;
-  margin: 0 auto;
-  background-color: #051329;
-  padding-top: 12px;
 }
 
 .sticky-top .recipe-header {
@@ -45,12 +65,8 @@ body {
   margin-bottom: 0;
 }
 
-/* box */
+/* Header card */
 .app-header {
-  position: static;
-  top: 0px;
-  width: 100%;
-  margin: 12px auto 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -60,10 +76,26 @@ body {
   gap: 12px;
 }
 
+/* Standalone headers on add-recipe.html and recipe.html match .container's 408px inner width */
+body > .app-header {
+  width: calc(100% - 32px);
+  max-width: 408px;
+  margin: 16px auto 0;
+}
+
+.app-header .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.app-header h1 {
+  font-size: clamp(1.5rem, 6.2vw, 2.3rem);
+}
+
 .header-brand {
   display: flex;
   align-items: center;
-  justify-content:  space-between;
+  justify-content: space-between;
   flex: 1;
   gap: 16px;
 }
@@ -84,7 +116,6 @@ body {
   margin-bottom: 4px;
 }
 
-/* words */
 .app-header h1 {
   font-size: 2.3rem;
   line-height: 1.2;
@@ -104,11 +135,22 @@ body {
   margin-bottom: 0;
   line-height: 1.2;
 }
-.container {
-  margin: 12px auto;
-  padding: 0 16px;
-  color: #ffffff;
 
+/* Main content container */
+.container {
+  margin-top: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 96px;
+  color: #ffffff;
+}
+
+.container > .card {
+  width: 100%;
+  max-width: 100%;
+}
+
+main {
+  padding-bottom: 96px;
 }
 
 .recipe-grid {
@@ -141,13 +183,12 @@ body {
   margin-top: 1px;
 }
 
-
-/* Button-styled links and form buttons */
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px; /* Touch-friendly target size */
+  min-height: 44px;
   padding: 10px 16px;
   border-radius: 8px;
   font-weight: 600;
@@ -181,22 +222,21 @@ body {
   border-radius: 12px;
 }
 
-main,
-.container {
-  padding-bottom: 96px;
-}
-
 .btn-secondary {
   background-color: #BBD1FF;
   color: #0f172a;
   font-size: 0.75rem;
 }
+
 #save-recipe-btn {
   background-color: #82DAE9;
   font-family: inherit;
   font-size: 1.16rem;
 }
 
+#recipe-details {
+  font-size: 2rem;
+}
 /* Form layout */
 .form-stack {
   display: flex;
@@ -212,13 +252,13 @@ label {
   font-size: 0.9rem;
 }
 
-input, textarea {
+input,
+textarea {
   font: inherit;
   padding: 10px 12px;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
 }
-
 
 .detail-section {
   margin-top: 18px;
@@ -231,8 +271,6 @@ input, textarea {
   font-weight: 120;
   text-decoration: underline 1.5px;
   text-underline-offset: 3px;
-
-  
 }
 
 .detail-section ul {
@@ -273,8 +311,7 @@ input, textarea {
   font-weight: 450;
 }
 
-
-
+/* Wake lock toggle */
 .wake-lock-toggle {
   display: inline-flex;
   flex-direction: row;
@@ -292,7 +329,6 @@ input, textarea {
   width: auto;
 }
 
-/* Hide the default square checkbox */
 .wake-lock-toggle input {
   position: absolute;
   opacity: 0;
@@ -300,7 +336,6 @@ input, textarea {
   height: 0;
 }
 
-/* Pill track */
 .toggle-switch {
   position: relative;
   width: 44px;
@@ -312,7 +347,6 @@ input, textarea {
   flex-shrink: 0;
 }
 
-/* Sliding knob */
 .toggle-switch::after {
   content: "";
   position: absolute;
@@ -325,7 +359,6 @@ input, textarea {
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-/* Checked (ON) state */
 .wake-lock-toggle input:checked + .toggle-switch {
   background-color: #79d2de;
   border-color: #79d2de;
@@ -336,7 +369,6 @@ input, textarea {
   background-color: #051329;
 }
 
-/* Keyboard focus ring */
 .wake-lock-toggle input:focus-visible + .toggle-switch {
   outline: 2px solid #79d2de;
   outline-offset: 2px;

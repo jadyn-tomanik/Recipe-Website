@@ -183,6 +183,6 @@ if (wakeLockCheckbox) {
 
 
 //Register the PWA Service Worker
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js");
-}
+// if ("serviceWorker" in navigator) {
+//   navigator.serviceWorker.register("sw.js");
+// }
