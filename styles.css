@@ -1,3 +1,71 @@
+/* === THEME PALETTES === */
+:root,
+[data-theme="navy"] {
+  --bg-page: #051329;          /* Main page & sticky-top background */
+  --bg-header: #133656;        /* Top header & bottom bar background */
+  --bg-card: #142C43;          /* Recipe cards & form card background */
+  --border-card: #2D4A61;      /* Card border */
+  --border-bar: #45878f;       /* Bottom bar top border */
+  --text-main: #ffffff;        /* Headings & main text */
+  --text-muted: #899cb7;       /* Prep time subtitle */
+  --accent: #82DAE9;           /* "My collection", Save/Edit/Add buttons, toggle */
+  --accent-text: #133656;      /* Text inside primary accent buttons */
+  --btn-sec-bg: #BBD1FF;       /* "View Recipe" & "← Back to Home" buttons */
+  --btn-sec-text: #0f172a;     /* Text inside secondary buttons */
+  --btn-danger-bg: #de915a;    /* "Remove Recipe" button */
+  --btn-danger-text: #000000;  /* Text inside Remove button */
+}
+
+/* GENERIC TEMPLATE — Copy this whole block to add more colors */
+[data-theme="purple"] {
+  --bg-page: rgb(34, 20, 44);
+  --bg-header: #512A4D;
+  --bg-card: #33263C;
+  --border-card: #46375c;
+  --border-bar: #6b568a;
+  --text-main: #ffffff;
+  --text-muted: #b5a8c9;
+  --accent: #FFC6A2;
+  --accent-text: #181224;
+  --btn-sec-bg: #FFC6A2;
+  --btn-sec-text: #181224;
+  --btn-danger-bg: #FFC6A2;
+  --btn-danger-text: #000000;
+}
+
+[data-theme="pink"] {
+  --bg-page: #ffc2d6;
+  --bg-header: #ef82a6;
+  --bg-card: #ea9cb2;
+  --border-card: #fff3f6;
+  --border-bar: #ffffff;
+  --text-main: #ffffff;
+  --text-muted: #fadfe5;
+  --accent: #ffe4c6;
+  --accent-text: #181224;
+  --btn-sec-bg: #ffd5df;
+  --btn-sec-text: #181224;
+  --btn-danger-bg: #ffbb8a;
+  --btn-danger-text: #000000;
+}
+
+[data-theme="neon"] {
+  --bg-page: #1c1442;
+  --bg-header: #eb5d9b;
+  --bg-card: #7c4fac;
+  --border-card: #ffed94;
+  --border-bar: #ffffff;
+  --text-main: #ffffff;
+  --text-muted: #ffc289;
+  --accent: #ffdd9e;
+  --accent-text: #181224;
+  --btn-sec-bg: #66f2ff;
+  --btn-sec-text: #181224;
+  --btn-danger-bg: #ffbb8a;
+  --btn-danger-text: #000000;
+}
+
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,7 +74,7 @@
 
 body {
   font-family: Garamond, Baskerville, "Palatino Linotype", serif;
-  background-color: #051329;
+  background-color: var(--bg-page);
   color: #0f172a;
   line-height: 1.5;
 }
@@ -47,7 +115,7 @@ main.container {
   position: sticky;
   top: 0;
   z-index: 15;
-  background-color: #051329;
+  background-color: var(--bg-page);
   padding-top: 12px;
   padding-bottom: 8px;
 }
@@ -71,7 +139,7 @@ main.container {
   justify-content: space-between;
   align-items: center;
   padding: 16px 20px;
-  background-color: #133656;
+  background-color: var(--bg-header);
   border-radius: 16px;
   gap: 12px;
 }
@@ -83,7 +151,6 @@ main.container {
 .app-header h1 .title-line {
   display: block;
 }
-
 
 /* Standalone headers on add-recipe.html and recipe.html match .container's 408px inner width */
 body > .app-header {
@@ -121,19 +188,19 @@ body > .app-header {
   font-weight: 550;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #82DAE9;
+  color: var(--accent);
   margin-bottom: 4px;
 }
 
 .app-header h1 {
   font-size: 2.3rem;
   line-height: 1.2;
-  color: #ffffff;
+  color: var(--text-main);
   font-weight: 510;
 }
 
 .recipe-header {
-  color: #ffffff;
+  color: var(--text-main);
   display: flex;
   font-size: 1.8rem;
   font-weight: 500;
@@ -145,12 +212,51 @@ body > .app-header {
   line-height: 1.2;
 }
 
+/* Theme picker swatches on index.html */
+.section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+}
+
+.sticky-top .section-bar .recipe-header {
+  margin-top: -4px;
+}
+
+.theme-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 15px;
+
+  color: #ffffff;
+  line-height: 0.6;
+
+}
+
+.theme-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-swatch.active {
+  border-color: #ffffff;
+  transform: scale(1.15);
+}
+
 /* Main content container */
 .container {
   margin-top: 12px;
   margin-bottom: 12px;
   padding-bottom: 96px;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .container > .card {
@@ -169,8 +275,8 @@ main {
 }
 
 .card {
-  background: #142C43;
-  border: 1px solid #2D4A61;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
   border-radius: 12px;
   padding: 18px;
 }
@@ -188,7 +294,7 @@ main {
 
 .recipe-meta {
   font-size: 0.875rem;
-  color: #899cb7;
+  color: var(--text-muted);
   margin-top: 1px;
 }
 
@@ -213,8 +319,8 @@ main {
   right: 0;
   bottom: 0;
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-  background-color: #133656;
-  border-top: 1px solid #45878f;
+  background-color: var(--bg-header);
+  border-top: 1px solid var(--border-bar);
   display: flex;
   justify-content: center;
   z-index: 20;
@@ -224,8 +330,8 @@ main {
   width: 100%;
   max-width: 350px;
   text-align: center;
-  background-color: #82DAE9;
-  color: #133656;
+  background-color: var(--accent);
+  color: var(--accent-text);
   text-decoration: none;
   padding: 14px 20px;
   margin-bottom: 10px;
@@ -233,11 +339,12 @@ main {
 }
 
 .btn-secondary {
-  background-color: #BBD1FF;
-  color: #0f172a;
+  background-color: var(--btn-sec-bg);
+  color: var(--btn-sec-text);
   font-size: 0.75rem;
 }
-app-header .btn {
+
+.app-header .btn {
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -252,9 +359,9 @@ app-header .btn {
   white-space: nowrap;
 }
 
-
 #save-recipe-btn {
-  background-color: #82DAE9;
+  background-color: var(--accent);
+  color: var(--accent-text);
   font-family: inherit;
   font-size: 1.16rem;
 }
@@ -262,6 +369,7 @@ app-header .btn {
 #recipe-details {
   font-size: 2rem;
 }
+
 /* Form layout */
 .form-stack {
   display: flex;
@@ -303,7 +411,8 @@ textarea {
 }
 
 #edit-recipe-link {
-  background-color: #82DAE9;
+  background-color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.85rem;
 }
 
@@ -318,8 +427,8 @@ textarea {
 }
 
 .btn-danger {
-  background-color: #de915a;
-  color: #000000;
+  background-color: var(--btn-danger-bg);
+  color: var(--btn-danger-text);
   font-size: 0.85rem;
   font-family: inherit;
 }
@@ -327,7 +436,7 @@ textarea {
 #add-recipe-form label {
   font-size: 1.15rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 #add-recipe-form input,
@@ -385,20 +494,19 @@ textarea {
 }
 
 .wake-lock-toggle input:checked + .toggle-switch {
-  background-color: #79d2de;
-  border-color: #79d2de;
+  background-color: var(--accent);
+  border-color: var(--accent);
 }
 
 .wake-lock-toggle input:checked + .toggle-switch::after {
   transform: translateX(20px);
-  background-color: #051329;
+  background-color: var(--bg-page);
 }
 
 .wake-lock-toggle input:focus-visible + .toggle-switch {
-  outline: 2px solid #79d2de;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
 
 /* 1. Home header: keep "Tomanik" on line 1 and "Recipe Book" on line 2 */
 .sticky-top .app-header {
@@ -424,12 +532,6 @@ textarea {
 }
 
 /* Sub-pages (Add Recipe, Edit Recipe, Recipe Details) */
-.container.header-wrap .app-header h1 {
-  font-size: clamp(1.5rem, 6.4vw, 2.05rem);
-  line-height: 1.15;
-  white-space: nowrap;
-}
-
 .container.header-wrap .app-header .btn {
   padding: 8px 12px;
   font-size: 0.78rem;

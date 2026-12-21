@@ -1,3 +1,27 @@
+// === THEME SELECTION ===
+function applyTheme(themeName) {
+  document.documentElement.setAttribute("data-theme", themeName);
+  localStorage.setItem("recipe-theme", themeName);
+
+  document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-set-theme") === themeName);
+  });
+}
+
+// Load saved theme immediately
+applyTheme(localStorage.getItem("recipe-theme") || "navy");
+
+// Wire up swatch buttons on index.html
+document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    applyTheme(btn.getAttribute("data-set-theme"));
+  });
+});
+
+
+
+
+
 // Starter sample recipes saved in localStorage so the app works offline
 const DEFAULT_RECIPES = [
   {
